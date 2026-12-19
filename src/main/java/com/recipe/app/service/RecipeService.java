@@ -10,4 +10,8 @@ public interface RecipeService {
     List<Recipe> getAllRecipes();
 
     List<Recipe> getAllRecipesByCategory(String category);
+
+    List<Recipe> getAllRecipesByRating(String rating);
+
+    List<Recipe> getAllRecipesByRatingAndCategory(String rating, String category);
 }

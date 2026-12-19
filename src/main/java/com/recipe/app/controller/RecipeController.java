@@ -36,17 +36,24 @@ public class RecipeController {
 
     @GetMapping()
     public ResponseEntity<Map<String, Object>> getAllRecipes(
-            @RequestParam(required = false) String category) {
+            @RequestParam(required = false) String category,
+            @RequestParam(required = false) String rating
+            ) {
 
         List<Recipe> recipes = new ArrayList<>();
 
-        if(category== null)
+        if(category== null && rating ==null)
             recipes = recipeService.getAllRecipes();
-        else
+        else if(category!=null && rating==null)
             recipes = recipeService.getAllRecipesByCategory(category);
+        else if( rating!=null && category==null)
+            recipes = recipeService.getAllRecipesByRating(rating);
+        else
+            recipes = recipeService.getAllRecipesByRatingAndCategory(rating, category);
 
         Map<String, Object> resp = new HashMap<>();
         resp.put("message", "All Recipes");
+        resp.put("count", recipes.size());
         resp.put("recipes", recipes);
         resp.put("status", true);
 

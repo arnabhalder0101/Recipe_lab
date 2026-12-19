@@ -48,4 +48,20 @@ public class RecipeServiceImpl implements RecipeService{
         );
         return recipes;
     }
+
+    @Override
+    public List<Recipe> getAllRecipesByRating(String rating) {
+        List<Recipe> recipes = recipeRepository.findRecipesByRating(rating).orElseThrow(
+                ()-> new APIException("No recipe found with rating "+ rating)
+        );
+        return recipes;
+    }
+
+    @Override
+    public List<Recipe> getAllRecipesByRatingAndCategory(String rating, String category) {
+        List<Recipe> recipes = recipeRepository.findRecipesByCategoryAndRating(category, rating).orElseThrow(
+                ()-> new APIException("No recipe found with rating "+ rating + " and category "+ category)
+        );
+        return recipes;
+    }
 }

@@ -15,4 +15,10 @@ public interface RecipeRepository extends JpaRepository<Recipe, Long> {
 
     @Query("Select r from Recipe r where r.category =?1")
     Optional<List<Recipe>> findRecipesByCategory(String category);
+
+    @Query("Select r from Recipe r where r.rating =?1")
+    Optional<List<Recipe>> findRecipesByRating(String rating);
+
+    @Query("Select r from Recipe r where r.category =?1 and r.rating =?2")
+    Optional<List<Recipe>> findRecipesByCategoryAndRating(String category, String rating);
 }
