@@ -62,7 +62,7 @@ public class RecipeController {
 
     @GetMapping("/{id}")
     public ResponseEntity<Recipe> getRecipeById(@PathVariable Long id) {
-        // TODO
-        return null;
+        Recipe recipe = recipeService.getRecipeById(id);
+        return ResponseEntity.status(200).body(recipe);
     }
 }

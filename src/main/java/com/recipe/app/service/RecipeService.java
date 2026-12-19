@@ -14,4 +14,6 @@ public interface RecipeService {
     List<Recipe> getAllRecipesByRating(String rating);
 
     List<Recipe> getAllRecipesByRatingAndCategory(String rating, String category);
+
+    Recipe getRecipeById(Long id);
 }

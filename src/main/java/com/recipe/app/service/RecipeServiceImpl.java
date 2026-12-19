@@ -64,4 +64,13 @@ public class RecipeServiceImpl implements RecipeService{
         );
         return recipes;
     }
+
+    @Override
+    public Recipe getRecipeById(Long id) {
+        Recipe recipe = recipeRepository.findById(id).orElseThrow(
+                ()-> new APIException("No Recipe found with id "+id)
+        );
+
+        return recipe;
+    }
 }
