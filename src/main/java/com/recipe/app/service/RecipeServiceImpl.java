@@ -1,17 +1,26 @@
 package com.recipe.app.service;
 
 import com.recipe.app.exception.APIException;
+import com.recipe.app.exception.APIResposne;
 import com.recipe.app.model.Recipe;
 import com.recipe.app.repository.RecipeRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import javax.sql.DataSource;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.util.List;
 
 @Service
 public class RecipeServiceImpl implements RecipeService{
     @Autowired
     private RecipeRepository recipeRepository;
+
+    @Autowired
+    private DataSource dataSource;
+
     @Override
     public Recipe addRecipe(Recipe recipe) {
 
@@ -65,12 +74,44 @@ public class RecipeServiceImpl implements RecipeService{
         return recipes;
     }
 
+//    @Override
+//    public Recipe getRecipeById(Long id) {
+//        Recipe recipe = recipeRepository.findById(id).orElseThrow(
+//                ()-> new APIException("No Recipe found with id "+id)
+//        );
+//
+//        return recipe;
+//    }
+
+
     @Override
     public Recipe getRecipeById(Long id) {
-        Recipe recipe = recipeRepository.findById(id).orElseThrow(
-                ()-> new APIException("No Recipe found with id "+id)
-        );
 
-        return recipe;
+        try(Connection conn = dataSource.getConnection();
+            PreparedStatement ps = conn.prepareStatement("Select id, title, category, rating from recipe where id = ?");){
+                ps.setLong(1, id);
+            try(ResultSet rs = ps.executeQuery();) {
+                if (rs.next()) {
+                    Recipe recipe = new Recipe();
+                    recipe.setId(rs.getLong("id"));
+                    recipe.setCategory(rs.getString("category"));
+                    recipe.setRating(rs.getDouble("rating"));
+                    recipe.setTitle(rs.getString("title"));
+
+                    System.out.println("Recipe: \n\n "+recipe);
+                    return recipe;
+                }
+                return null;
+            } catch (Exception e) {
+                throw new RuntimeException(e);
+            }
+
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+
+
     }
+
+
 }

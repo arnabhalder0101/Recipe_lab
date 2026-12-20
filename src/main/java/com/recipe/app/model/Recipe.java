@@ -39,4 +39,14 @@ public class Recipe {
     public void setCategory(String category) { this.category = category; }
     public double getRating() { return rating; }
     public void setRating(double rating) { this.rating = rating; }
+
+    @Override
+    public String toString() {
+        return "Recipe{" +
+                "id=" + id +
+                ", title='" + title + '\'' +
+                ", category='" + category + '\'' +
+                ", rating=" + rating +
+                '}';
+    }
 }
